@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | BookStore</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <a class="brand" href="./">BookStore</a>
+    <p class="eyebrow">WELCOME BACK</p>
+    <h1>Sign in to continue</h1>
+    <p class="muted">Use your student account to browse and shop.</p>
+    <div id="notice" class="notice" aria-live="polite"></div>
+    <form action="login" method="post">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <label class="check"><input type="checkbox" name="remember"> Remember my username</label>
+      <button class="button full" type="submit">Login</button>
+    </form>
+    <p class="demo-hint">Demo login: <strong>student</strong> / <strong>java123</strong></p>
+    <a class="text-link" href="./">Back to home</a>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const notice = document.getElementById('notice');
+    if (params.get('error') === 'invalid') notice.textContent = 'Invalid username or password.';
+    if (params.get('error') === 'login') notice.textContent = 'Please log in to access that page.';
+    if (params.get('message') === 'logout') notice.textContent = 'You have been logged out.';
+    const saved = document.cookie.split('; ').find(row => row.startsWith('savedUser='));
+    if (saved) document.getElementById('username').value = decodeURIComponent(saved.split('=').slice(1).join('='));
+  </script>
+</body>
+</html>
